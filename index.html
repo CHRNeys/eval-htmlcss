@@ -3,10 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CV - Alex Martin</title>
+    <meta
+      name="description"
+      content="Découvrez le CV en ligne de Christ Kassi, développeur web junior."
+    />
+    <title>CV - Christ Kassi</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a href="#contenu" class="skip-link">Aller au contenu principal</a>
     <header>
       <a href="#accueil" class="logo" aria-label="Christ Kassi, accueil">
         <svg
@@ -29,9 +34,13 @@
           </text>
         </svg>
       </a>
-
       <nav aria-label="Navigation principale">
-        <div class="menu">
+        <details class="menu">
+          <summary aria-label="Ouvrir le menu de navigation">
+            <span class="burger"></span>
+            <span class="burger"></span>
+            <span class="burger"></span>
+          </summary>
           <ul>
             <li><a href="#accueil">Accueil</a></li>
             <li><a href="#competences">Compétences</a></li>
@@ -39,28 +48,42 @@
             <li><a href="#projets">Projets</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
-        </div>
+        </details>
       </nav>
+      <a href="#contact" class="bouton-header">Contactez-moi</a>
     </header>
     <main id="contenu">
+      <!-- On commence ici -->
       <section id="accueil" class="accueil">
-        <h2>Goku</h2>
-        <figure>
-          <img src="images/goku.jpg" alt="Photo de Goku" />
-          <figcaption>Goku</figcaption>
-        </figure>
-        <article>
+        <article class="presentation">
+          <p class="sous-titre">Développeur Web & Web Mobile</p>
           <h1>Christ Kassi</h1>
-          <h2>Développeur web junior</h2>
           <p>
             Je suis passionné par la création de sites web et les nouvelles
-            technologies.
+            technologies. Je développe mes compétences en HTML, CSS et dans les
+            outils du développement web.
           </p>
-          <a href="#contact" class="bouton">Me contacter</a>
+          <ul class="boutons-accueil">
+            <li><a href="#contact" class="bouton">Me contacter</a></li>
+            <li>
+              <a href="#projets" class="bouton-secondaire">Mes projets</a>
+            </li>
+          </ul>
         </article>
+        <figure class="portrait">
+          <img
+            src="images/goku.jpg"
+            alt="Portrait de Goku utilisé comme avatar"
+          />
+          <figcaption>Développeur web junior</figcaption>
+        </figure>
       </section>
+      <!-- Competences -->
       <section id="competences">
         <h2>Mes compétences</h2>
+        <p class="introduction">
+          Les technologies et outils que j'apprends à utiliser.
+        </p>
         <ul class="competences">
           <li>HTML5</li>
           <li>CSS3</li>
@@ -69,112 +92,220 @@
           <li>Responsive design</li>
           <li>Validation W3C</li>
           <li>Maquette Figma</li>
-          <li>Responsive Design</li>
           <li>Animations CSS</li>
-          <li>Accessibilite WCAG</li>
+          <li>Accessibilité WCAG</li>
           <li>JavaScript</li>
           <li>PHP</li>
         </ul>
       </section>
       <section id="experiences">
         <h2>Mes expériences</h2>
-        <article class="experience">
-          <h3>Formation développeur web</h3>
-          <p><time datetime="2026">2026</time> - En cours</p>
-          <p>Apprentissage du HTML, CSS et des outils du développement web.</p>
-        </article>
-        <article class="experience">
-          <h3>Projet personnel</h3>
-          <p><time datetime="2025">2025</time> - 2026</p>
-          <p>Création de pages web et découverte de GitHub.</p>
-        </article>
+        <p class="introduction">
+          Mon parcours et mes premières réalisations dans le développement web.
+        </p>
+        <ol class="frise">
+          <li class="experience">
+            <time datetime="2026">2026</time>
+            <article class="experience-contenu">
+              <h3>Formation développeur web</h3>
+              <p class="experience-date">En cours</p>
+              <p>
+                Apprentissage du HTML, du CSS et des outils du développement
+                web.
+              </p>
+            </article>
+          </li>
+          <li class="experience">
+            <time datetime="2025">2025</time>
+            <article class="experience-contenu">
+              <h3>Projet personnel</h3>
+              <p class="experience-date">2025 - 2026</p>
+              <p>Création de pages web et découverte de GitHub.</p>
+            </article>
+          </li>
+        </ol>
       </section>
       <section id="projets">
-        <h1>Mes projets</h1>
+        <h2>Mes projets</h2>
+        <p class="introduction">
+          Quelques réalisations réalisées pendant ma formation.
+        </p>
         <section class="projets">
+          <h2>Projet 1</h2>
           <article class="carte">
             <figure>
-              <img src="images/messi.jpg" alt="Photo du GOAT" />
-              <figcaption>Site vitrine</figcaption>
+              <img
+                src="images/messi.jpg"
+                alt="Illustration du projet site vitrine"
+              />
+              <figcaption>Projet 01</figcaption>
             </figure>
-            <h2>Site vitrine</h2>
-            <p>Création d'un site avec HTML et CSS.</p>
-            <p>HTML - CSS</p>
+            <section class="carte-contenu">
+              <h3>Site vitrine</h3>
+              <p>Création d'un site web pour présenter une activité.</p>
+              <ul class="tags">
+                <li>HTML5</li>
+                <li>CSS3</li>
+              </ul>
+            </section>
           </article>
           <article class="carte">
             <figure>
-              <img src="images/neymar.jpg" alt="Photo du roi sans couronne" />
-              <figcaption>Portfolio</figcaption>
+              <img
+                src="images/neymar.jpg"
+                alt="Illustration du projet portfolio"
+              />
+              <figcaption>Projet 02</figcaption>
             </figure>
-            <h2>Portfolio</h2>
-            <p>Présentation de mes compétences et réalisations.</p>
-            <p>HTML - CSS</p>
+            <section class="carte-contenu">
+              <h3>Portfolio</h3>
+              <p>Présentation de mes compétences et de mes réalisations.</p>
+              <ul class="tags">
+                <li>HTML5</li>
+                <li>CSS3</li>
+              </ul>
+            </section>
           </article>
           <article class="carte">
+            <h2>Projet</h2>
             <figure>
-              <img src="images/pedri.jpg" alt="Photo du coeur du Barça" />
-              <figcaption>Webzine</figcaption>
+              <img
+                src="images/pedri.jpg"
+                alt="Illustration du projet webzine"
+              />
+              <figcaption>Projet 03</figcaption>
             </figure>
-            <h2>Webzine</h2>
-            <p>Création d'un magazine en ligne.</p>
-            <p>HTML - CSS</p>
+            <section class="carte-contenu">
+              <h3>Webzine</h3>
+              <p>Création d'un magazine en ligne.</p>
+              <ul class="tags">
+                <li>HTML5</li>
+                <li>CSS3</li>
+              </ul>
+            </section>
           </article>
         </section>
       </section>
       <section id="contact">
         <h2>Me contacter</h2>
-
-        <address>
-          Email : alex.martin@example.com<br />
-          Localisation : Namek
-        </address>
-
-        <form action="#" method="post">
-          <label for="nom">Nom</label>
-          <input
-            type="text"
-            id="nom"
-            name="nom"
-            required
-            placeholder="C'est quoi ton nom ?"
-          />
-
-          <label for="prenom">Prénom</label>
-          <input
-            type="text"
-            id="prenom"
-            name="prenom"
-            required
-            placeholder="Rentre ton prenom"
-          />
-
-          <label for="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            required
-            placeholder="email"
-          />
-
-          <label for="telephone">Téléphone</label>
-          <input type="tel" id="telephone" name="telephone" placeholder="tel" />
-
-          <label for="sujet">Sujet</label>
-          <input type="text" id="sujet" name="sujet" required />
-
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
-
-          <button type="submit">Envoyer</button>
-        </form>
+        <p class="introduction">
+          Une question ou un projet ? N'hésitez pas à me contacter.
+        </p>
+        <section class="contact-contenu">
+          <address class="coordonnees">
+            <ul>
+              <li>
+                <span class="icone-contact" aria-hidden="true">@</span>
+                <span
+                  >Email :
+                  <a href="mailto:christ.kassi@example.com"
+                    >christ.kassi@example.com</a
+                  ></span
+                >
+              </li>
+              <li>
+                <span class="icone-contact" aria-hidden="true">⌖</span>
+                <span>Localisation : France</span>
+              </li>
+            </ul>
+          </address>
+          <form action="#" method="post">
+            <fieldset>
+              <legend>Envoyer un message</legend>
+              <p class="champ">
+                <label for="nom">Nom *</label>
+                <input
+                  type="text"
+                  id="nom"
+                  name="nom"
+                  autocomplete="family-name"
+                  required
+                />
+              </p>
+              <p class="champ">
+                <label for="prenom">Prénom *</label>
+                <input
+                  type="text"
+                  id="prenom"
+                  name="prenom"
+                  autocomplete="given-name"
+                  required
+                />
+              </p>
+              <p class="champ">
+                <label for="email">Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                />
+              </p>
+              <p class="champ">
+                <label for="telephone">Téléphone *</label>
+                <input
+                  type="tel"
+                  id="telephone"
+                  name="telephone"
+                  autocomplete="tel"
+                  required
+                />
+              </p>
+              <p class="champ champ-complet">
+                <label for="sujet">Sujet *</label>
+                <input type="text" id="sujet" name="sujet" required />
+              </p>
+              <p class="champ champ-complet">
+                <label for="message">Message *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                ></textarea>
+              </p>
+              <p class="champ-complet">
+                <button type="submit">Envoyer le message</button>
+              </p>
+            </fieldset>
+          </form>
+        </section>
       </section>
     </main>
     <footer>
-      <p>
-        © 2026 Christ, fait avec amour et passion du HTML5 et des Kebabs - Tous
-        droits réservés
-      </p>
+      <section class="footer-contenu">
+        <section class="footer-identite">
+          <h2>Contact</h2>
+          <a
+            href="#accueil"
+            class="logo-footer"
+            aria-label="Retour à l'accueil"
+          >
+            CK
+          </a>
+          <h1>MOI</h1>
+          <p>Christ Kassi</p>
+          <p>Développeur web junior</p>
+        </section>
+        <section class="footer-copyright">
+          <p>© 2026 Christ Kassi. Tous droits réservés.</p>
+          <p>Fait avec passion du HTML5 et du CSS3.</p>
+        </section>
+        <section class="footer-reseaux">
+          <h2>Me retrouver</h2>
+          <ul>
+            <li>
+              <a href="https://github.com/" aria-label="GitHub"> GitHub </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/" aria-label="LinkedIn">
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </section>
+      </section>
     </footer>
   </body>
 </html>

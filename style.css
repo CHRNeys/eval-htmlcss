@@ -9,9 +9,6 @@ body {
   color: black;
   line-height: 1.6;
 }
-html {
-  scroll-behavior: smooth;
-}
 a {
   text-decoration: none;
   color: darkred;
@@ -28,6 +25,7 @@ h3 {
 section {
   padding: 50px 8%;
 }
+/* Je ne sais pas mettre comme commentaire */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -43,39 +41,43 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 20px 8%;
+  background-color: white;
 }
-
 .logo {
   display: block;
 }
-
 .menu ul {
   display: flex;
   flex-direction: row;
   gap: 25px;
   list-style: none;
 }
-
 .menu a {
   color: #0f172a;
   font-weight: bold;
-  text-decoration: none;
 }
-/* ACCUEIL */
+.menu a:hover {
+  color: darkred;
+}
+/* Nouveau commentaire */
 .accueil {
   display: grid;
   grid-template-columns: 2fr 1fr;
+  align-items: center;
   gap: 50px;
   background-color: darkblue;
-  background-size: cover;
-  background-position: center;
   color: white;
 }
+.accueil h1,
 .accueil h2 {
   color: white;
 }
+.accueil h1 {
+  font-size: 40px;
+}
 .accueil figure {
   width: 250px;
+  text-align: center;
 }
 .accueil img {
   width: 220px;
@@ -83,9 +85,8 @@ header {
   object-fit: cover;
   border-radius: 50%;
 }
-.accueil h1 {
-  font-size: 40px;
-  color: white;
+.accueil figcaption {
+  margin-top: 10px;
 }
 .bouton,
 button {
@@ -98,15 +99,16 @@ button {
   margin-top: 15px;
   cursor: pointer;
 }
-/* COMPETENCES */
+.bouton:hover,
+button:hover {
+  background: #0f172a;
+}
+
 .competences {
   display: flex;
   flex-wrap: wrap;
   gap: 15px;
   list-style: none;
-}
-#competences h2 {
-  color: black;
 }
 .competences li {
   background: darkblue;
@@ -114,7 +116,7 @@ button {
   padding: 12px 20px;
   border-radius: 20px;
 }
-/* EXPERIENCES */
+/* Les Kebabs */
 #experiences {
   background: #f1f5f9;
 }
@@ -124,7 +126,10 @@ button {
   margin-bottom: 20px;
   border-left: 4px solid #0f766e;
 }
-/* PROJETS */
+.experience h3 {
+  margin-bottom: 10px;
+}
+/* Best'Sandwich */
 .projets {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -135,7 +140,9 @@ button {
   border-radius: 8px;
   overflow: hidden;
   padding-bottom: 15px;
+  background: white;
 }
+.carte h2,
 .carte h3,
 .carte p {
   margin: 10px;
@@ -145,87 +152,56 @@ button {
   height: 180px;
   object-fit: cover;
 }
-/* CONTACT */
+.carte figcaption {
+  margin: 10px;
+}
+/* Contact */
 #contact {
   background: #f1f5f9;
 }
-
+#contact address {
+  font-style: normal;
+  margin-bottom: 20px;
+}
 form {
   display: grid;
   gap: 10px;
   max-width: 600px;
   margin-top: 20px;
 }
-
+label {
+  font-weight: bold;
+}
 input,
 textarea {
+  width: 100%;
   padding: 12px;
   border: 1px solid #cbd5e1;
   border-radius: 5px;
   font: inherit;
 }
-/* PIED DE PAGE */
+textarea {
+  resize: vertical;
+}
+input:focus,
+textarea:focus {
+  outline: 2px solid #0f766e;
+}
+/* Pied de la page */
 footer {
   background: #0f172a;
   color: white;
   text-align: center;
   padding: 25px;
 }
-/* TABLETTE */
-@media screen and (max-width: 1023px) {
-  .projets {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  section {
-    padding: 40px 5%;
-  }
-}
-/* MOBILE */
-@media screen and (max-width: 767px) {
-  header {
-    padding: 15px 5%;
-  }
-
-  .menu summary {
-    display: block;
-    cursor: pointer;
-    font-weight: bold;
-  }
-
-  .menu:not([open]) > ul {
-    display: none;
-  }
-
-  .menu[open] ul {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    right: 5%;
-    background: white;
-    padding: 15px;
-    gap: 15px;
-    box-shadow: 0 3px 10px #cbd5e1;
-    z-index: 10;
-  }
-
-  .accueil {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .projets {
-    grid-template-columns: 1fr;
-  }
-
-  .accueil h1 {
-    font-size: 30px;
-  }
-}
-/* ANIMATION ET ACCESSIBILITE */
+/* Animation */
 .bouton,
 button,
 .carte {
   transition: 0.3s;
+}
+.carte:hover {
+  transform: translateY(-5px);
 }
 @keyframes apparition {
   from {
@@ -240,16 +216,93 @@ button,
 .accueil article {
   animation: apparition 1s;
 }
+/* Accessibilite */
 :focus-visible {
   outline: 3px solid #0f766e;
   outline-offset: 3px;
 }
-@media (prefers-reduced-motion: reduce) {
+/* Tablette */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  section {
+    padding: 40px 5%;
+  }
+  header {
+    padding: 20px 5%;
+  }
+  .menu ul {
+    gap: 15px;
+  }
+  .menu a {
+    font-size: 14px;
+  }
+  .accueil {
+    gap: 25px;
+  }
+  .projets {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #contact {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+  }
+  #contact h2 {
+    grid-column: 1 / -1;
+  }
+  #contact address,
+  #contact form {
+    margin-top: 0;
+  }
+}
+/* Mobile */
+@media screen and (max-width: 767px) {
+  section {
+    padding: 40px 5%;
+  }
+  header {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+  }
+  .menu ul {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .menu a {
+    font-size: 14px;
+  }
+  .accueil {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 25px;
+  }
+  .accueil figure {
+    margin: 0 auto;
+  }
+  .accueil h1 {
+    font-size: 30px;
+  }
+  .projets {
+    grid-template-columns: 1fr;
+  }
+  #contact {
+    display: block;
+  }
+  #contact address {
+    margin-bottom: 25px;
+  }
+  form {
+    margin-top: 20px;
+  }
+  footer {
+    padding: 20px;
+  }
+}
+/* Animations */
+@media screen and (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none;
     transition: none;
-    scroll-behavior: auto;
   }
 }
